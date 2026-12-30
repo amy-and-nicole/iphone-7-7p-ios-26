@@ -10,7 +10,7 @@ A port of iOS 26 to the iPhone 7 and iPhone 7 Plus (A10). Apple never shipped iO
 |-----------|-------|-------------------------------------|--------|
 | iPhone9,3 | D101  | iPhone 7 (GSM, Intel modem)         | tested |
 | iPhone9,2 | D11   | iPhone 7 Plus (CDMA, Qualcomm modem) | tested |
-| iPhone9,1 | D10   | iPhone 7 (CDMA, Qualcomm modem)     | untested |
+| iPhone9,1 | D10   | iPhone 7 (CDMA, Qualcomm modem)     | tested |
 | iPhone9,4 | D111  | iPhone 7 Plus (GSM, Intel modem)    | tested |
 
 ## What you need
