@@ -1,0 +1,4 @@
+function analysis_vertex_bound()
+{
+    report_problem(0.1, "Must Have", "Test")
+}

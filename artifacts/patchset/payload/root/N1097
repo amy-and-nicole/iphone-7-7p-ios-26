@@ -1,0 +1,415 @@
+var _88742b17a45b9cd329aef68d62f84ad8a42802cde1ad00296cdce318cc03328d = 2;
+var _50d2c58af83cafa73d06bf8659b64f050254738d7125dd9911d6899627c6e6fe = 6;
+
+function GPUTime()
+{
+	return MTLStat_nSec;
+}
+
+function VertexPipelinePercent()
+{
+    return (_1b1d261aa9b709bdf9c45fcb6385615ce5338c8a0eaafec3c5787f2244135a90 * 100) / (_1b1d261aa9b709bdf9c45fcb6385615ce5338c8a0eaafec3c5787f2244135a90 + _acd16485a7c8ccebe923e4b2800e902b361f1332f5ba49384382911e922c25df);
+}
+
+function FragmentPipelinePercent()
+{
+    return (_acd16485a7c8ccebe923e4b2800e902b361f1332f5ba49384382911e922c25df * 100) / (_1b1d261aa9b709bdf9c45fcb6385615ce5338c8a0eaafec3c5787f2244135a90 + _acd16485a7c8ccebe923e4b2800e902b361f1332f5ba49384382911e922c25df);
+}
+
+function VertexShaderBusy()
+{
+    return (_b71de7cd143d8542ffdaaf11045d1492a82a2b2269a5c2173285677f1d02ea4e_vtx/_50d2c58af83cafa73d06bf8659b64f050254738d7125dd9911d6899627c6e6fe) * 100 / _1b1d261aa9b709bdf9c45fcb6385615ce5338c8a0eaafec3c5787f2244135a90;
+}
+
+function FragmentShaderBusy()
+{
+    return (_b71de7cd143d8542ffdaaf11045d1492a82a2b2269a5c2173285677f1d02ea4e_frg/_50d2c58af83cafa73d06bf8659b64f050254738d7125dd9911d6899627c6e6fe) * 100 / _acd16485a7c8ccebe923e4b2800e902b361f1332f5ba49384382911e922c25df;
+}
+
+function ShaderCoreUtilization()
+{
+    return (_4b40ad30ee384ee4960fe072b765ac579edad57d56482f2616fa3e2ff9dd8710 * 100) / (7 * _b71de7cd143d8542ffdaaf11045d1492a82a2b2269a5c2173285677f1d02ea4e);
+}
+
+function ShaderCoreVertexUtilization()
+{
+    return (_4b40ad30ee384ee4960fe072b765ac579edad57d56482f2616fa3e2ff9dd8710_vtx * 100) / (7 * _b71de7cd143d8542ffdaaf11045d1492a82a2b2269a5c2173285677f1d02ea4e_vtx);
+}
+
+function ShaderCoreFragmentUtilization()
+{
+    return (_4b40ad30ee384ee4960fe072b765ac579edad57d56482f2616fa3e2ff9dd8710_frg * 100) / (7 * _b71de7cd143d8542ffdaaf11045d1492a82a2b2269a5c2173285677f1d02ea4e_frg);
+}
+
+function ShaderCoreComputeUtilization()
+{
+    return (_4b40ad30ee384ee4960fe072b765ac579edad57d56482f2616fa3e2ff9dd8710_cmp * 100) / (7 * _b71de7cd143d8542ffdaaf11045d1492a82a2b2269a5c2173285677f1d02ea4e_cmp);
+}
+
+function VSALUInstructions()
+{
+    return _f2b3694c475b2713ff84aa266bc66f6c6435edea376f0952b709bd80f5a87bfa_vtx + _fea6725c5333eee9652b58591c58bb74c692348ae7befaa7c3547613da048169_vtx + _47de3c6fcaed10d8d1d89c95db6cffd97f2f0f09c3167695a285ade75f4964d9_vtx;
+}
+
+function VSALUF32Percent()
+{
+    return (_f2b3694c475b2713ff84aa266bc66f6c6435edea376f0952b709bd80f5a87bfa_vtx * 100) / VSALUInstructions();
+}
+
+function VSALUF16Percent()
+{
+    return (_fea6725c5333eee9652b58591c58bb74c692348ae7befaa7c3547613da048169_vtx * 100) / VSALUInstructions();
+}
+
+function VSALUIntPercent()
+{
+    return (_47de3c6fcaed10d8d1d89c95db6cffd97f2f0f09c3167695a285ade75f4964d9_vtx * 100) / VSALUInstructions();
+}
+
+
+function FSALUInstructions()
+{
+    return _f2b3694c475b2713ff84aa266bc66f6c6435edea376f0952b709bd80f5a87bfa_frg + _fea6725c5333eee9652b58591c58bb74c692348ae7befaa7c3547613da048169_frg + _47de3c6fcaed10d8d1d89c95db6cffd97f2f0f09c3167695a285ade75f4964d9_frg;
+}
+
+function FSALUF32Percent()
+{
+    return (_f2b3694c475b2713ff84aa266bc66f6c6435edea376f0952b709bd80f5a87bfa_frg * 100) / FSALUInstructions();
+}
+
+function FSALUF16Percent()
+{
+    return (_fea6725c5333eee9652b58591c58bb74c692348ae7befaa7c3547613da048169_frg * 100) / FSALUInstructions();
+}
+
+function FSALUIntPercent()
+{
+    return (_47de3c6fcaed10d8d1d89c95db6cffd97f2f0f09c3167695a285ade75f4964d9_frg * 100) / FSALUInstructions();
+}
+
+
+function CSALUInstructions()
+{
+    return _f2b3694c475b2713ff84aa266bc66f6c6435edea376f0952b709bd80f5a87bfa_cmp + _fea6725c5333eee9652b58591c58bb74c692348ae7befaa7c3547613da048169_cmp + _47de3c6fcaed10d8d1d89c95db6cffd97f2f0f09c3167695a285ade75f4964d9_cmp;
+}
+
+function CSALUF32Percent()
+{
+    return (_f2b3694c475b2713ff84aa266bc66f6c6435edea376f0952b709bd80f5a87bfa_cmp * 100) / CSALUInstructions();
+}
+
+function CSALUF16Percent()
+{
+    return (_fea6725c5333eee9652b58591c58bb74c692348ae7befaa7c3547613da048169_cmp * 100) / CSALUInstructions();
+}
+
+function CSALUIntPercent()
+{
+    return (_47de3c6fcaed10d8d1d89c95db6cffd97f2f0f09c3167695a285ade75f4964d9_cmp * 100) / CSALUInstructions();
+}
+
+
+function VSInvocation()
+{
+	return _115c5d229a1f4df2ce6107b6e881f6f94a2901302c640a56f687b80f3a2945d5;
+}
+
+function PSInvocation()
+{
+	return _f67cc755ba06bee0b6f022abfa32046d972000d0514b0680599a8f987c55f4c0 * 4;
+}
+
+function CSInvocation()
+{
+	return _288e627043832228855907b19f1a3d85478fd2a47eb345c2d17d92a3ebc29d01;
+}
+
+
+function VerticesPerNSec()
+{
+    return VSInvocation() / MTLStat_nSec_vtx;
+}
+
+function PrimitivesPerNSec()
+{
+    return PrimitivesSubmitted() / MTLStat_nSec_vtx;
+}
+
+function PixelsPerNSec()
+{
+    return PSInvocation() / MTLStat_nSec_frg;
+}
+
+function PixelToVertexRatio()
+{
+    return PSInvocation() / VSInvocation();
+}
+
+function PixelPerTriangle()
+{
+    return PSInvocation() / PrimitivesSubmitted();
+}
+
+function DrawCalls()
+{
+    return _f0722d5fbfd69338cd220020951a9f0078afbd70d9c24883a6d5bee02c95c373 / _88742b17a45b9cd329aef68d62f84ad8a42802cde1ad00296cdce318cc03328d;
+}
+
+function VerticesSubmitted()
+{
+	return _11cedd2d9b7107f0e68ecd44743fb842655aadeae8cf1d22439b40dcdfe91eb9;
+}
+
+function VerticesReused()
+{
+    return VerticesSubmitted() - VSInvocation();
+}
+
+function VerticesReusedPercent()
+{
+    return (VerticesSubmitted() - VSInvocation()) * 100 / VerticesSubmitted();
+}
+
+function PrimitivesSubmitted()
+{
+	return _56253dbce79da99c28c205fb1f648b93bc78cf61740038dc08deb316c4ecb775;
+}
+
+function PrimitivesRendered()
+{
+	return _c256a501e1bee7a230a95c595797de4c758c26ae32e68d7c2165447837e84a42 + _1c09925231fdef3d601f7026d29c64b2690a852eeb19cce3d3704eb77e46bc87 + _ea3cfd6bca948ccdc418d706b470155221db28dc2fe9fe9d4e745252847d4632;
+}
+
+function PrimitivesRenderedPercent()
+{
+    return (_c256a501e1bee7a230a95c595797de4c758c26ae32e68d7c2165447837e84a42 + _1c09925231fdef3d601f7026d29c64b2690a852eeb19cce3d3704eb77e46bc87 + _ea3cfd6bca948ccdc418d706b470155221db28dc2fe9fe9d4e745252847d4632) * 100 / PrimitivesSubmitted();
+}
+
+function CulledPrimitives()
+{
+    return _49f30efcaa3bb33871b3ae1ecd480d8236effe9ad8e011401f49b474e551078a - (_257b26de154e3460482269cfec09a6112f398e9cad4212e78d1079da7f58eba4 - _e15eea712854c578b9aa7d7f68b1dadbe6ded8eccf966da1e04bff017ea61171);
+}
+
+function CulledPrimitivesPercent()
+{
+    return (_49f30efcaa3bb33871b3ae1ecd480d8236effe9ad8e011401f49b474e551078a - (_257b26de154e3460482269cfec09a6112f398e9cad4212e78d1079da7f58eba4 - _e15eea712854c578b9aa7d7f68b1dadbe6ded8eccf966da1e04bff017ea61171)) * 100 / PrimitivesSubmitted();
+}
+
+function ClippedPrimitives()
+{
+	return _4132e5ce35a375d44e87318a49b5b46268baa1b77a52220ee198c50777a352ed + _e77f68eb43cccd18874eeb9c019d6a6e7735a782eb1e2f1d299b9a259fc80d3b;
+}
+
+function ClippedPrimitivesPercent()
+{
+    return (_4132e5ce35a375d44e87318a49b5b46268baa1b77a52220ee198c50777a352ed + _e77f68eb43cccd18874eeb9c019d6a6e7735a782eb1e2f1d299b9a259fc80d3b) * 100 / PrimitivesSubmitted();
+}
+
+function BackFaceZeroAreaCullPrims()
+{
+    return _74ff3c5b0594ffdde6eb4bf2ef7159c83f6821dc112783513bc8445dd124cc02;
+}
+
+function BackFaceZeroAreaCullPrimsPercent()
+{
+    return (_74ff3c5b0594ffdde6eb4bf2ef7159c83f6821dc112783513bc8445dd124cc02 * 100) / PrimitivesSubmitted();
+}
+
+function GuardBandCullPrims()
+{
+    return _dcaba74571e2cd7e45b7e38b7f3fdd7187b18b67c53f867ea139ddf7d0b0f5a4 + _18d34f4da9e2ec1b52d88b64762bf33f2fd79ca759d49ae2bcb057f6be897096 + _17f391827e410eae1aa73529744e1709989693b63c84b05b0239068fa155e5b1;
+}
+
+function GuardBandCullPrimsPercent()
+{
+    return (_dcaba74571e2cd7e45b7e38b7f3fdd7187b18b67c53f867ea139ddf7d0b0f5a4 + _18d34f4da9e2ec1b52d88b64762bf33f2fd79ca759d49ae2bcb057f6be897096 + _17f391827e410eae1aa73529744e1709989693b63c84b05b0239068fa155e5b1) * 100 / PrimitivesSubmitted();
+}
+
+function OffscreenCullPrims()
+{
+    return _2690008686526f8d1c774f7c1c45f7062acb33658df3aebea9bb8c2fcc503e0d + _fdd07ddaa7fdfaed56465160e95e1ced70fa90e6a44e399ca84e2d4076488acc + _1d3390367d123047a88d83b35479c98fa978a43a8df33c14717eb66cf9e5d78f;
+}
+
+function OffscreenCullPrimsPercent()
+{
+    return (_2690008686526f8d1c774f7c1c45f7062acb33658df3aebea9bb8c2fcc503e0d + _fdd07ddaa7fdfaed56465160e95e1ced70fa90e6a44e399ca84e2d4076488acc + _1d3390367d123047a88d83b35479c98fa978a43a8df33c14717eb66cf9e5d78f) * 100 / PrimitivesSubmitted();
+}
+
+function CullerExecutePercent()
+{
+    return (_caf3a802793df742c01fb5ca5251b78cdeb6a564d074d8e18e9bcb34e2fe5406 / _88742b17a45b9cd329aef68d62f84ad8a42802cde1ad00296cdce318cc03328d) * 100 / _1b1d261aa9b709bdf9c45fcb6385615ce5338c8a0eaafec3c5787f2244135a90;
+}
+
+function CullerStallPercent()
+{
+    return (_b3260e29107b9b0248283b8e8504f2f1e0bd2989658cbbc2fd93955b72a89e16 / _88742b17a45b9cd329aef68d62f84ad8a42802cde1ad00296cdce318cc03328d) * 100 / _1b1d261aa9b709bdf9c45fcb6385615ce5338c8a0eaafec3c5787f2244135a90;
+}
+
+function ClipperExecutePercent()
+{
+    return (_fb6546e3ac90a41366fd5fc950c29893c6f423ecb99b8d389861d24fb801f42e / _88742b17a45b9cd329aef68d62f84ad8a42802cde1ad00296cdce318cc03328d) * 100 / _1b1d261aa9b709bdf9c45fcb6385615ce5338c8a0eaafec3c5787f2244135a90;
+}
+
+
+function VSTextureCacheMissRate()
+{
+    return (_10a7798d7ca82135bb68051fd044612a84d44a82c92427b1fe1364e32269086d_vtx * 100) / (_10a7798d7ca82135bb68051fd044612a84d44a82c92427b1fe1364e32269086d_vtx + _81ff77aabef0d3c2fd026e7e7e08ca5c787806db7ade4b8926440fe7886bbc57_vtx);
+}
+
+function FSTextureCacheMissRate()
+{
+    return (_10a7798d7ca82135bb68051fd044612a84d44a82c92427b1fe1364e32269086d_frg * 100) / (_10a7798d7ca82135bb68051fd044612a84d44a82c92427b1fe1364e32269086d_frg + _81ff77aabef0d3c2fd026e7e7e08ca5c787806db7ade4b8926440fe7886bbc57_frg);
+}
+
+function CSTextureCacheMissRate()
+{
+    return (_10a7798d7ca82135bb68051fd044612a84d44a82c92427b1fe1364e32269086d_cmp * 100) / (_10a7798d7ca82135bb68051fd044612a84d44a82c92427b1fe1364e32269086d_cmp + _81ff77aabef0d3c2fd026e7e7e08ca5c787806db7ade4b8926440fe7886bbc57_cmp);
+}
+
+
+function VSSamplerStall()
+{
+    return (_5a432f54efc56fa9c31c45e154bbdfe87366daec34ad514ede1e0557ff8a3c10_vtx * 100) / (_5a432f54efc56fa9c31c45e154bbdfe87366daec34ad514ede1e0557ff8a3c10_vtx + _c76fd84214a46c5f601e6bbfd0ae0cb944ae0f048bf56b910e797d1797fbd762_vtx);
+}
+
+function FSSamplerStall()
+{
+    return (_5a432f54efc56fa9c31c45e154bbdfe87366daec34ad514ede1e0557ff8a3c10_frg * 100) / (_5a432f54efc56fa9c31c45e154bbdfe87366daec34ad514ede1e0557ff8a3c10_frg + _c76fd84214a46c5f601e6bbfd0ae0cb944ae0f048bf56b910e797d1797fbd762_frg);
+}
+
+function CSSamplerStall()
+{
+    return (_5a432f54efc56fa9c31c45e154bbdfe87366daec34ad514ede1e0557ff8a3c10_cmp * 100) / (_5a432f54efc56fa9c31c45e154bbdfe87366daec34ad514ede1e0557ff8a3c10_cmp + _c76fd84214a46c5f601e6bbfd0ae0cb944ae0f048bf56b910e797d1797fbd762_cmp);
+}
+
+function VSTextureSamples()
+{
+    return _705e521b731ab0777525a9a165ea59d5c35cc9c48aeab881343554353c38157a_vtx * 4;
+}
+
+function FSTextureSamples()
+{
+    return _705e521b731ab0777525a9a165ea59d5c35cc9c48aeab881343554353c38157a_frg * 4;
+}
+
+function CSTextureSamples()
+{
+    return _705e521b731ab0777525a9a165ea59d5c35cc9c48aeab881343554353c38157a_cmp * 4;
+}
+
+function VSTextureSamplesPerInvocation()
+{
+    return VSTextureSamples() / VSInvocation()
+}
+
+function FSTextureSamplesPerInvocation()
+{
+    return FSTextureSamples() / PSInvocation()
+}
+
+function CSTextureSamplesPerInvocation()
+{
+    return CSTextureSamples() / CSInvocation()
+}
+
+function VSICacheHitRate()
+{
+    return (_02669602b3df64b8f1eb15ed6f4723aad5d217c8ea77f306d9a7c6a400aa28aa * 100) / (_02669602b3df64b8f1eb15ed6f4723aad5d217c8ea77f306d9a7c6a400aa28aa + _0d8cdf7279a97fc5b3a3ba47b755f528f710b2bcb07e75379123a9a2600759c6)
+}
+
+function FSICacheHitRate()
+{
+    return (_86a216b8b1791e02047bbe4f58c9ea7e5d29a9ac4e0da8cfdb40ce72d408c9d3 * 100) / (_86a216b8b1791e02047bbe4f58c9ea7e5d29a9ac4e0da8cfdb40ce72d408c9d3 + _c419ad895333c825212d670e70601503467acbdd53b4f0e601e1af27ad9986b1)
+}
+
+function CSICacheHitRate()
+{
+    return (_38d1cc125b1d354b9823bc7076e16025b2c91d1713bdc2f2066b8d1355db05d0 * 100) / (_38d1cc125b1d354b9823bc7076e16025b2c91d1713bdc2f2066b8d1355db05d0 + _71e59b37e8cec40fc55eab1c782868a44f6e1dfdfa99c6972f9e5d0c2c052b9c)
+}
+
+function AverageAnisotropicRatio()
+{
+    var total = _961a3e8557911a4eaa5d0b4c9b76fc3a6b32f99a9c508573020a912a700f5229 +
+                2 * _b2f74781a64a62dcabb4778f93894c6cc960857703fad9e6fd88b6e37cf28a6d +
+                3 * _4d273125039b2c4059b85b4c4a07c102a81d5b78c446c5deed014049698cc16c +
+                4 * _4bd120ac4decc6bc22b1ef63852c4619018834c37eff303937acb2868f61e48d +
+                6 * _59f144254bdf8f54ebf01e8540169eeb17860d597000938978834e59383aee86 +
+                8 * _36f0fdf3e5a2dbd5881deba8ef3e773f10e9ec7d1c8a2938fc7a95e2fb81b985 +
+                10 * _c4843f4024d42736c52c08e661696b44e2297a3e3ea750b108903e6502f283a1 +
+                12 * _d971ea561b1b24f3bdee3ee05c29a8a7693b8c7a792add36929a1e4893f4fde1 +
+                14 * _6fadde5533a9f1f5901479956695309c71af54441efa13b47cc77d7f44f179ad +
+                16 * _716d8626545f450f307ab16be632063544796d965e49cbd431d6726b9555f2c9;
+        
+    return Math.round(total / _142122564d2bc427d3bd903bb87f995ee8fd83b81dce932ecf7f2049809c8b7e);
+}
+
+function TextureSamples()
+{
+    return _705e521b731ab0777525a9a165ea59d5c35cc9c48aeab881343554353c38157a * 4;
+}
+
+function AnisotropicSamples()
+{
+    return _142122564d2bc427d3bd903bb87f995ee8fd83b81dce932ecf7f2049809c8b7e * 4;
+}
+
+function AnisotropicSamplesPercent()
+{
+    return (_142122564d2bc427d3bd903bb87f995ee8fd83b81dce932ecf7f2049809c8b7e * 100) / _02440683105394527534dfe68a22460b148acdde637927127250893423efadc6;
+}
+
+function MipmapLinearSamples()
+{
+    return _e1556072cca8ac3efe31cbf69b5fadc4007df37381d74819334c4b17bde18cff * 4;
+}
+
+function MipmapLinearSamplesPercent()
+{
+    return (_e1556072cca8ac3efe31cbf69b5fadc4007df37381d74819334c4b17bde18cff * 100) / _02440683105394527534dfe68a22460b148acdde637927127250893423efadc6;
+}
+
+function MipmapNearestSamples()
+{
+    return _a228d2a8db5b57afae0e8a7fff253b5248655a23529833cec53e46af64f6e87f * 4;
+}
+
+function MipmapNearestSamplesPercent()
+{
+    return (_a228d2a8db5b57afae0e8a7fff253b5248655a23529833cec53e46af64f6e87f * 100) / _02440683105394527534dfe68a22460b148acdde637927127250893423efadc6;
+}
+
+function CompressedSamples()
+{
+    return _94444b8414454ddf1e9e00b60c30aca22b60a6ee59d9065ed1aefebd4e5c56da * 4;
+}
+
+function CompressedSamplesPercent()
+{
+    return (_94444b8414454ddf1e9e00b60c30aca22b60a6ee59d9065ed1aefebd4e5c56da * 100) / _02440683105394527534dfe68a22460b148acdde637927127250893423efadc6;
+}
+
+function PixelsWrittenToMemory()
+{
+    return _8f216d90a123c25d55d5e017323314d28f5ef6d621cf1dc44806c5e6df63c589;
+}
+
+function PixelWriteStallPercent()
+{
+    return (_029ccf844d5a3144e02b43193bdc2ac0b924b2964d32cbd31f4755773d74232c * 100) / (_029ccf844d5a3144e02b43193bdc2ac0b924b2964d32cbd31f4755773d74232c + _2c7705ac2113545d5ffec027445aa85b99dc72f2eb82809516e713da907c6d64);
+}
+
+// name: Partial Renders Count
+// description: Count number of partial renders in the encoder
+// type: Percentage
+function PartialRenders()
+{
+    return _5018ff101ee67fee86c0348828e1c15e0a4dfdc0e37c99134711930a1c5eaa79;
+}
+
+// name: Parameter Buffer Bytes Used
+// description: Parameter Buffer Bytes Used
+// type: Count
+function ParameterBufferBytesUsed()
+{
+    return _4d198d9a415b725cd301ce6cf3ecaa00d37481ec5d44c0d72094acf20d374c74;
+}
